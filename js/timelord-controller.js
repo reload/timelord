@@ -1,5 +1,6 @@
 import { angular } from './vendor.js';
 import { doughnut } from './chart.js';
+import { currentSeason } from './seasons.js';
 import { pickEmployeeOfWeek } from './employee-of-week.js';
 import { rankUser } from './rank.js';
 import { hashtag, roundNumber, toIsoDate } from './util.js';
@@ -45,6 +46,9 @@ const chartSegment = (value, color) => ({
 });
 
 export function TimeLordController($scope, $http, $routeParams, $location, md5) {
+  // The name of the season for seasonal decorations, if any.
+  $scope.season = currentSeason()?.name;
+
   // Modals' default states.
   $scope.user_modal = false;
   $scope.range_modal = false;

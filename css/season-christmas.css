@@ -1,0 +1,273 @@
+/* December decorations, added by js/season-christmas.js, which also sets the
+   --santa-hat, --santa-beard and --antlers images. */
+.season-christmas {
+  --xmas-red: oklch(56% 0.2 27);
+  --xmas-red-dark: oklch(38% 0.15 27);
+  --xmas-gold: oklch(84% 0.15 88);
+  --xmas-gold-dark: oklch(58% 0.12 75);
+  --xmas-green: oklch(50% 0.13 150);
+  --xmas-snow: oklch(84% 0.05 240);
+  --tree-size: clamp(110px, 13vw, 210px);
+
+  /* Room for the garland at the top and the trees at the bottom. */
+  #content {
+    padding-top: 40px;
+    padding-bottom: var(--tree-size);
+  }
+
+  /* Header. */
+  #header {
+    border-bottom-color: transparent;
+
+    /* A candy cane stripe. */
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -7px;
+      height: 10px;
+      border-radius: 5px;
+      background: repeating-linear-gradient(-45deg, var(--xmas-red) 0 10px, var(--near-white) 10px 20px);
+      box-shadow: 0 1px 3px color-mix(in oklch, var(--near-black) 30%, transparent);
+    }
+
+    #logo {
+      position: relative;
+
+      &::after {
+        content: "";
+        position: absolute;
+        top: -22px;
+        left: 14px;
+        width: 58px;
+        height: 42px;
+        background: var(--santa-hat) center / contain no-repeat;
+        rotate: 14deg;
+      }
+    }
+
+    .logged_hours {
+      background: linear-gradient(100deg, var(--xmas-gold-dark) 10%, var(--xmas-gold) 40%, oklch(97% 0.05 95) 50%, var(--xmas-gold) 60%, var(--xmas-gold-dark) 90%);
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 1px 0 var(--xmas-red-dark));
+    }
+
+    /* The percentage becomes a bauble hanging from the garland. */
+    #hours_productive {
+      background: radial-gradient(circle at 34% 28%, oklch(92% 0.06 27) 0 6%, var(--xmas-red) 32%, var(--xmas-red-dark) 100%);
+      box-shadow: 0 6px 14px color-mix(in oklch, var(--xmas-red-dark) 50%, transparent), inset 0 -6px 12px color-mix(in oklch, var(--near-black) 25%, transparent);
+
+      /* The cap. */
+      &::before {
+        content: "";
+        position: absolute;
+        top: -10px;
+        left: 50%;
+        width: 34px;
+        height: 16px;
+        margin-left: -17px;
+        border-radius: 4px 4px 2px 2px;
+        background: repeating-linear-gradient(90deg, var(--xmas-gold-dark) 0 3px, var(--xmas-gold) 3px 6px);
+      }
+
+      /* The string. */
+      &::after {
+        content: "";
+        position: absolute;
+        top: -40px;
+        left: 50%;
+        width: 2px;
+        height: 30px;
+        background: var(--xmas-gold-dark);
+      }
+
+      p {
+        color: var(--xmas-gold);
+      }
+    }
+  }
+
+  /* Avatars. */
+  ul#user-ranking li.user {
+    &.a-karmahunter {
+      --rank-label: "Nice list";
+    }
+
+    &.b-goalie {
+      --rank-label: "Elf on duty";
+    }
+
+    &.c-karmauser {
+      --rank-label: "Eggnog break";
+    }
+
+    &.d-slacker {
+      --rank-label: "Naughty list";
+    }
+
+    /* A string of lights around the avatar. */
+    .user_avatar_holder {
+      outline: 4px dotted var(--xmas-red);
+      outline-offset: 1px;
+    }
+
+    :is(.santa-hat, .santa-beard, .antlers) {
+      position: absolute;
+      z-index: 2;
+      background: center / contain no-repeat;
+      pointer-events: none;
+    }
+
+    .santa-hat {
+      top: -40px;
+      left: 12px;
+      width: 104px;
+      height: 75px;
+      background-image: var(--santa-hat);
+      rotate: -12deg;
+    }
+
+    /* Over the lower half of the face, like the moustache. */
+    .santa-beard {
+      top: 42px;
+      left: 24px;
+      width: 64px;
+      height: 58px;
+      background-image: var(--santa-beard);
+    }
+
+    .antlers {
+      top: -36px;
+      left: 6px;
+      width: 100px;
+      height: 50px;
+      background-image: var(--antlers);
+    }
+  }
+}
+
+/* Decorations that let clicks through: the garland and the sleigh at the top
+   of the page, the rest fixed in the window. */
+.xmas-sky,
+.xmas-fixed {
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.xmas-glow {
+  filter: drop-shadow(0 0 5px currentColor);
+  color: var(--xmas-gold);
+}
+
+.xmas-sky {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 160px;
+
+  .xmas-garland {
+    position: absolute;
+    top: 0;
+    left: 0;
+    filter: drop-shadow(0 2px 2px color-mix(in oklch, var(--near-black) 25%, transparent));
+  }
+
+  /* Between the period and the bauble, on its way up. */
+  .xmas-sleigh {
+    position: absolute;
+    top: 28px;
+    left: 47%;
+    width: clamp(300px, 30vw, 440px);
+    rotate: -6deg;
+
+    @media (max-width: 1200px) {
+      display: none;
+    }
+  }
+}
+
+.xmas-fixed {
+  position: fixed;
+  inset: 0;
+
+  .xmas-drift {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 34px;
+  }
+
+  .xmas-trees {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+
+    svg {
+      width: var(--tree-size);
+      height: var(--tree-size);
+
+      &:last-child {
+        scale: -1 1;
+      }
+    }
+  }
+
+  /* Angels trumpeting above the trees, facing the page. */
+  .xmas-angel {
+    position: absolute;
+    bottom: calc(var(--tree-size) + 10px);
+    width: clamp(60px, 7vw, 110px);
+
+    &.xmas-angel-left {
+      left: 1vw;
+    }
+
+    &.xmas-angel-right {
+      right: 1vw;
+      scale: -1 1;
+    }
+  }
+}
+
+/* Snow falling slowly behind the page. */
+.xmas-snow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+
+  .xmas-flake {
+    position: absolute;
+    top: 0;
+    left: var(--x);
+    font-size: var(--size);
+    line-height: 1;
+    color: var(--xmas-snow);
+    text-shadow: 0 0 3px oklch(70% 0.08 240);
+    animation: xmas-fall var(--duration) linear var(--delay) infinite;
+
+    &.xmas-glitter {
+      color: var(--xmas-gold);
+      text-shadow: 0 0 6px var(--xmas-gold);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      animation-play-state: paused;
+    }
+  }
+}
+
+@keyframes xmas-fall {
+  from { transform: translate(0, -5vh) rotate(0); }
+  50% { transform: translate(var(--sway), 50vh) rotate(90deg); }
+  to { transform: translate(0, 105vh) rotate(180deg); }
+}

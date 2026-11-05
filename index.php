@@ -17,6 +17,8 @@
     'css/header.css',
     'css/user-ranking.css',
     'css/modal.css',
+    // Seasonal decorations, see js/seasons.js.
+    ...array_map(fn ($path) => 'css/' . basename($path), glob(__DIR__ . '/css/season-*.css')),
   ];
   $modules = array_filter(glob(__DIR__ . '/js/*.js'), fn ($script) => !str_ends_with($script, '.min.js'));
 
