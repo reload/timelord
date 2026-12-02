@@ -53,8 +53,11 @@
         <span class="rank {{user.rank.class}}">
           {{user.rank.icon}}
         </span>
-        <img ng-if="user.full_name == employee_of_week.name && !employee_of_week.moustache" src="img/label-sir-hat.png" class="has-hat" alt="">
-        <img ng-if="user.full_name == employee_of_week.name && employee_of_week.moustache" src="img/label-sir.png" class="has-hat has-moustache" alt="">
+        <img ng-if="season != 'christmas' && user.full_name == employee_of_week.name && !employee_of_week.moustache" src="img/label-sir-hat.png" class="has-hat" alt="">
+        <img ng-if="season != 'christmas' && user.full_name == employee_of_week.name && employee_of_week.moustache" src="img/label-sir.png" class="has-hat has-moustache" alt="">
+        <span ng-if="season == 'christmas' && user.full_name == employee_of_week.name" class="santa-hat"></span>
+        <span ng-if="season == 'christmas' && user.full_name == employee_of_week.name && employee_of_week.moustache" class="santa-beard"></span>
+        <span ng-if="season == 'christmas' && user.full_name != employee_of_week.name" class="antlers"></span>
         <figure class="user_avatar_holder">
           <img ng-src="{{user.gravatar}}" alt="Image of {{ user.full_name }}"/>
         </figure>

@@ -1,4 +1,5 @@
 import { angular } from './vendor.js';
+import { currentSeason, decorate } from './seasons.js';
 import { TimeLordController } from './timelord-controller.js';
 
 // index.php loads this module with a cache-busting "?v=" parameter; pass it on
@@ -23,3 +24,5 @@ app.controller('TimeLord', TimeLordController);
 
 // Module scripts are deferred, so the document has been parsed by now.
 angular.bootstrap(document.body, ['TimeLordApp']);
+
+decorate(currentSeason());
